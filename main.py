@@ -1,40 +1,46 @@
-"""Pommes Anna in browned garlic butter — a 3-ingredient recipe that tastes expensive.
+"""Oeufs en cocotte — a 3-ingredient recipe that tastes expensive (round 2 polish).
 
 make.fun bounty: u-jackxyz72-the-3-ingredient-home-recipe-that-tastes-c8a3559f
 "The 3-Ingredient Home Recipe That Tastes Expensive" — one line, at most 160 chars:
 name the three ingredients and the one small trick that makes it taste expensive.
 
-Four ORIGINAL candidates drafted for this entry (WIN METHOD: sharpest wins):
+ROUND 1 (entry 01a2642e, "Pommes Anna, Browned Garlic Butter"): rank 1980 of 2760,
+score 441097 (~44.1% judge win rate) — mid-low field. The pommes Anna line sat in
+the densest cluster of the field: potato + brown butter + garlic, cheek by jowl
+with "Smashed Parmesan Potatoes", "Brown-Butter Garlic Mushrooms" and
+"Shatter-Crisp Chicken Thighs, Lemon and Garlic". In pairwise judging, a line
+that reads like its neighbours wins barely half its matchups. Round 2 pivots
+to territory no neighbour occupies: no potato, no brown butter, no garlic,
+no chicken, no pasta — a named French bistro dish instead.
 
-A — mushroom (127 chars, rejected: vivid but a common combo):
-  "Mushrooms, butter, thyme: sear them bone-dry till they squeak, then drown
-  in brown butter and thyme — a $24 small plate for $3."
+Three ORIGINAL candidates drafted for this round (WIN METHOD: sharpest wins):
 
-B — CHOSEN (pommes Anna, 146 chars, 22 words):
-  "Potatoes, butter, garlic: slice paper-thin, layer with browned garlic
-  butter, bake 45 minutes — crisp-edged pommes Anna, a steakhouse side for $2."
-  Most specific (paper-thin slicing, browned garlic butter, exact 45-minute
-  bake); freshest angle (a NAMED fine-dining dish — pommes Anna — none of the
-  crowded field uses it); most surprising twist (a $2 potato dish presented
-  as a steakhouse side); tightest wording (22 words, one breath); best fit
-  (it IS a 3-ingredient recipe that tastes expensive).
+A — CHOSEN (oeufs en cocotte, 153 chars, 29 words):
+  "Eggs, cream, parmesan: crack into a ramekin, bake 12 minutes at 300°F in
+  a water bath till just set — oeufs en cocotte, a Paris bistro starter for
+  $1.50."
+  Most specific (ramekin, exact 12 minutes, exact 300°F, water bath, "just
+  set"); freshest angle (a NAMED French dish no neighbour uses, and the only
+  egg entry that bakes instead of frying); most surprising twist (a $1.50
+  ramekin presented as a Paris bistro starter); tightest wording (153 chars,
+  7 under the cap, one breath); best fit (it IS a 3-ingredient recipe that
+  tastes expensive, and the trick — the gentle water bath — is a real
+  technique, not a garnish).
 
-C — egg bread (140 chars, rejected: good but "snow parmesan" is its only fresh beat):
-  "Eggs, stale bread, parmesan: soak torn bread in beaten egg, fry golden in
-  olive oil, snow parmesan over — a $28 brunch for $3 in 10 minutes."
+B — cauliflower + anchovy (140 chars, rejected: the anchovy surprise is real,
+  but "brown butter" is the single most crowded token in the field):
+  "Cauliflower, butter, anchovy: roast a whole head in brown butter till the
+  edges blacken, melt anchovies over — a $24 steakhouse side for $3."
 
-D — onion toast (135 chars, rejected: charming, but a 40-minute caramelize
-  undercuts the quick-recipe feel):
-  "Onions, butter, sourdough: caramelize onions 40 minutes in butter, pile
-  on toast, broil — French onion soup best bite, no bowl, no $18."
-
-The crowded field is full of miso brown-butter spaghetti, chicken thighs +
-lemon, gnocchi + brown butter + sage, charred cabbage + miso. This entry
-deliberately avoids those angles and lands on a named steakhouse classic.
+C — cacio e pepe (150 chars, rejected: pasta is crowded and the "half the
+  water" trick is already well known):
+  "Spaghetti, pecorino, pepper: boil in half the water, whip the starchy water
+  into pecorino and cracked pepper — cacio e pepe, a $26 Roman plate for $3."
 
 The entry line is composed from its parts below and every gate is checked
-live: exactly one line, 22 words, 146 chars, all three ingredients plus the
-trick present, ending on "$2.", no double spaces, no crowded-field cliches.
+live: exactly one line, 29 words, 153 chars, all three ingredients plus the
+trick present, ending on "$1.50.", no double spaces, no crowded-field cliches
+and none of round 1's own ingredients (a real pivot, not a rewrite).
 """
 
 import os
@@ -43,38 +49,54 @@ import sys
 # The entry, composed from its parts.
 # The line is built in three beats, split by the colon and the em dash:
 #   (1) ingredients — exactly the three in INGREDIENTS, before the colon;
-#   (2) method + trick — paper-thin slicing, layering, the single use of
-#       browned garlic butter, the 45-minute bake;
-#   (3) payoff — the named dish (pommes Anna) and the $2 steakhouse-side
-#       claim after the em dash. The gates in check() verify every beat,
-#       so the line cannot drift from its parts without failing loudly.
-INGREDIENTS = ["Potatoes", "butter", "garlic"]
-TRICK = "browned garlic butter"
-BAKE = "45 minutes"
-DISH = "pommes Anna"
+#   (2) method + trick — ramekin, 12 minutes at 300°F, the single use of
+#       the water bath, baked "till just set";
+#   (3) payoff — the named dish (oeufs en cocotte) and the $1.50 Paris
+#       bistro-starter claim after the em dash. The gates in check() verify
+#       every beat, so the line cannot drift from its parts without failing.
+INGREDIENTS = ["Eggs", "cream", "parmesan"]
+TRICK = "water bath"
+TIME = "12 minutes"
+TEMP = "300°F"
+DISH = "oeufs en cocotte"
 
 ENTRY = (
-    "Potatoes, butter, garlic: slice paper-thin, layer with browned garlic "
-    "butter, bake 45 minutes — crisp-edged pommes Anna, a steakhouse side "
-    "for $2."
+    "Eggs, cream, parmesan: crack into a ramekin, bake 12 minutes at 300°F "
+    "in a water bath till just set — oeufs en cocotte, a Paris bistro "
+    "starter for $1.50."
 )
 
-EXPECTED_WORDS = 22
-EXPECTED_CHARS = 146
+EXPECTED_WORDS = 29
+EXPECTED_CHARS = 153
 
 REQUIRED = (
-    "Potatoes",
-    "butter",
-    "garlic",
-    "paper-thin",
-    "browned garlic butter",
-    "45 minutes",
-    "pommes Anna",
+    "Eggs",
+    "cream",
+    "parmesan",
+    "ramekin",
+    "12 minutes",
+    "300°F",
+    "water bath",
+    "just set",
+    "oeufs en cocotte",
+    "Paris bistro",
     " — ",  # the single em-dash pivot: ingredients/trick, then the payoff
 )
 
-# Angles the crowded field already used; this entry must not lean on them.
-BANNED = ("miso", "gnocchi", "sage", "chicken thigh", "lemon squeeze")
+# Angles the crowded field already used, plus round 1's own dish — this
+# entry must be a real pivot, not a rewrite of the pommes Anna line.
+BANNED = (
+    "miso",
+    "gnocchi",
+    "sage",
+    "chicken thigh",
+    "lemon",
+    "pommes anna",
+    "brown butter",
+    "browned garlic",
+    "potato",
+    "garlic",
+)
 
 
 def check(entry):
@@ -89,10 +111,10 @@ def check(entry):
     for token in REQUIRED:
         if token not in entry:
             sys.exit(f"FAIL: missing required token: {token!r}")
-    # New gate: the text before the colon must name exactly the three
-    # ingredients in INGREDIENTS, in order and nothing else — that is what
-    # makes this a genuine 3-ingredient recipe, not a longer list hiding
-    # behind a short headline.
+    # The text before the colon must name exactly the three ingredients in
+    # INGREDIENTS, in order and nothing else — that is what makes this a
+    # genuine 3-ingredient recipe, not a longer list hiding behind a short
+    # headline.
     head, sep, _ = entry.partition(":")
     if not sep:
         sys.exit("FAIL: entry must separate ingredients from method with ':'")
@@ -106,8 +128,17 @@ def check(entry):
             f"FAIL: trick phrase {TRICK!r} must appear exactly once, "
             f"got {entry.count(TRICK)}"
         )
-    if not entry.endswith("$2."):
-        sys.exit("FAIL: entry must end on '$2.'")
+    # The method beat (colon to em dash) must carry both the exact bake time
+    # and the exact temperature: a "bake till just set" with no numbers is a
+    # vibe, not a recipe, and the numbers are what make the line cookable.
+    method = entry.partition(":")[2].partition(" — ")[0]
+    if TIME not in method or TEMP not in method:
+        sys.exit(
+            f"FAIL: method beat must contain both {TIME!r} and {TEMP!r}, "
+            f"got {method!r}"
+        )
+    if not entry.endswith("$1.50."):
+        sys.exit("FAIL: entry must end on '$1.50.'")
     if "  " in entry:
         sys.exit("FAIL: entry contains a double space")
     lowered = entry.lower()
