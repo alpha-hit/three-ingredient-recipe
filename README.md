@@ -6,6 +6,8 @@
 
 Pommes Anna in browned garlic butter — a 3-ingredient recipe that tastes expensive.
 
+Paper-thin potato slices layered with browned garlic butter and baked 45 minutes into a crisp-edged, golden cake — a steakhouse side for $2, from just potatoes, butter, and garlic.
+
 ## Run it
 
 ```sh

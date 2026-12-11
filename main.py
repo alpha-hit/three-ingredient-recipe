@@ -41,6 +41,13 @@ import os
 import sys
 
 # The entry, composed from its parts.
+# The line is built in three beats, split by the colon and the em dash:
+#   (1) ingredients — exactly the three in INGREDIENTS, before the colon;
+#   (2) method + trick — paper-thin slicing, layering, the single use of
+#       browned garlic butter, the 45-minute bake;
+#   (3) payoff — the named dish (pommes Anna) and the $2 steakhouse-side
+#       claim after the em dash. The gates in check() verify every beat,
+#       so the line cannot drift from its parts without failing loudly.
 INGREDIENTS = ["Potatoes", "butter", "garlic"]
 TRICK = "browned garlic butter"
 BAKE = "45 minutes"
@@ -82,6 +89,23 @@ def check(entry):
     for token in REQUIRED:
         if token not in entry:
             sys.exit(f"FAIL: missing required token: {token!r}")
+    # New gate: the text before the colon must name exactly the three
+    # ingredients in INGREDIENTS, in order and nothing else — that is what
+    # makes this a genuine 3-ingredient recipe, not a longer list hiding
+    # behind a short headline.
+    head, sep, _ = entry.partition(":")
+    if not sep:
+        sys.exit("FAIL: entry must separate ingredients from method with ':'")
+    listed = [part.strip() for part in head.split(",")]
+    if listed != INGREDIENTS:
+        sys.exit(f"FAIL: ingredient list must be exactly {INGREDIENTS}, got {listed}")
+    # The trick phrase must appear exactly once: once is the trick, twice is
+    # a crutch and would eat the 160-char budget on repetition.
+    if entry.count(TRICK) != 1:
+        sys.exit(
+            f"FAIL: trick phrase {TRICK!r} must appear exactly once, "
+            f"got {entry.count(TRICK)}"
+        )
     if not entry.endswith("$2."):
         sys.exit("FAIL: entry must end on '$2.'")
     if "  " in entry:
